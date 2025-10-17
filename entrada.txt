@@ -1,0 +1,8 @@
+if (valor == b) then
+while (result5c >= 105)
+for (valini1 = 0; valini1 <= 10; ++valini1)
+switch (opcion13)
+cout << "Mensaje" ;
+cin >> edad
+a = 1000;
+dato++

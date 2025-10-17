@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Grupo 2</title>
+    <!-- Enlace a nuestra nueva hoja de estilos -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    
+    <!-- Fuentes de Google para un look más técnico -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;700&family=Fira+Code&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="app-header">
+            <!-- Ícono SVG -->
+            <svg class="header-icon" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+            <h1>Grupo 2</h1>
+        </header>
+        <p>Sube un archivo .txt para realizar un análisis léxico de su contenido.</p>
+
+        <form method="post" enctype="multipart/form-data" id="analysis-form">
+            <label for="file-upload" class="custom-file-upload">
+                Seleccionar Archivo
+            </label>
+            <!-- Input para un solo archivo -->
+            <input id="file-upload" type="file" name="archivo" required>
+            <span id="file-name">Ningún archivo seleccionado</span>
+            
+            <!-- Grupo de botones para Iniciar y Borrar -->
+            <div class="button-group">
+                <button type="submit" id="submit-button">Iniciar</button>
+                <a href="/" class="clear-button">Borrar</a>
+            </div>
+        </form>
+
+        {% if resultados %}
+        <div class="results-container">
+            <h2>Resultados del Análisis</h2>
+            <pre class="results">{{ resultados }}</pre>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Script para la funcionalidad dinámica -->
+    <script>
+        const fileInput = document.getElementById('file-upload');
+        const fileNameSpan = document.getElementById('file-name');
+        const analysisForm = document.getElementById('analysis-form');
+        const submitButton = document.getElementById('submit-button');
+
+        // Muestra el nombre del archivo seleccionado (lógica para un solo archivo)
+        fileInput.addEventListener('change', () => {
+            if (fileInput.files.length > 0) {
+                fileNameSpan.textContent = fileInput.files[0].name;
+            } else {
+                fileNameSpan.textContent = 'Ningún archivo seleccionado';
+            }
+        });
+
+        // Cambia el estado del botón al enviar el formulario
+        analysisForm.addEventListener('submit', () => {
+            submitButton.disabled = true;
+            submitButton.textContent = 'Analizando...';
+        });
+    </script>
+</body>
+</html>
+
